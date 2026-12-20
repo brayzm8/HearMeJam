@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:HearMeJam}",
+            "name": "Debug HearMeJam",
+            "target": "HearMeJam",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug HearMeJam"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:HearMeJam}",
+            "name": "Release HearMeJam",
+            "target": "HearMeJam",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release HearMeJam"
+        }
+    ]
+}

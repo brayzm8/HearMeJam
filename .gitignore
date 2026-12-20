@@ -1,0 +1,11 @@
+build/
+.build/
+genius-token.txt
+Tools/yt-dlp/
+Tools/demucs/
+# Privat: Einstellungen von Claude Code (enthalten Pfade mit deinem Benutzernamen)
+.claude/settings.local.json
+# Editor- und Systemreste
+lsp_err.log
+.DS_Store
+.swiftpm/
