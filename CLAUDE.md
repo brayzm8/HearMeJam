@@ -120,7 +120,7 @@ Sources are organised as one folder per tab (`Jam/`, `Detective/`) plus `App/` a
 
 ### README
 
-- `README.md` is styled for GitHub (centered title, shields badges, banner, `[!NOTE]` alerts, measured tables, mermaid diagram, "Was unterwegs schiefging", collapsible tree). Keep its numbers honest: only values that were actually measured.
+- `README.md` is styled for GitHub (centered title, shields badges, banner, alerts, screenshots, mermaid diagram, collapsible details). The owner wants it to **explain the app to users**: the motivation (keep playing guitar instead of searching the web), how it works (speech recognition, song search, tempo, note detection), and per tab what you can do, when it pays off and a "Noch nicht perfekt" note. It must say clearly that the app is **early stage**. Focus is song recognition (JAM, DETECTIVE) and VIDEO; BAND (tempo/drums) doesn't work reliably yet, so the README only describes it as an idea in progress ("In Arbeit: der Beatmaker"), without screenshot or tempo claims. No development history ("what went wrong") in it. Keep numbers honest: only measured values. The folder tree and "So funktioniert's" steps stay (inside `<details>`).
 - `assets/*.png` are rendered from the real views with `ImageRenderer` in a scratch package (TextField, keyboard shortcuts and `onDrop` must be stripped there, or the renderer draws a yellow "not supported" placeholder). The VIDEO shots use the synthetic test guitar, never real songs or video frames: tabs and stills of other people's songs don't belong in the public repo.
 
 ## UI conventions

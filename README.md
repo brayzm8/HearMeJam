@@ -1,16 +1,17 @@
 <h1 align="center">HearMeJam</h1>
 
-<p align="center"><b>Eine macOS-App für alle, die singen und Gitarre spielen: Sie erkennt den Song, spielt Schlagzeug zu deinem Tempo und zeigt dir, wie ein Gitarren-Video gegriffen wird.</b></p>
+<p align="center"><b>Deine Musik-Werkstatt auf dem Mac: Sing einen Song, und die App findet ihn. Schau ein Gitarren-Video, und die App zeigt dir, wie es gegriffen wird.</b></p>
 
 <p align="center">
+  <img alt="Early Stage" src="https://img.shields.io/badge/Status-Early_Stage-F5A623?style=for-the-badge">
   <img alt="macOS 13+" src="https://img.shields.io/badge/macOS-13%2B_(Detective_26)-111111?style=for-the-badge&logo=apple&logoColor=white">
   <img alt="Swift und SwiftUI" src="https://img.shields.io/badge/Swift-SwiftUI-9E42FF?style=for-the-badge&logo=swift&logoColor=white">
 </p>
 
 <p align="center">
   <img alt="Whisper large-v3 lokal" src="https://img.shields.io/badge/Sprache-Whisper_large--v3_lokal-1A1A2E?style=flat-square">
-  <img alt="Basic Pitch 270 KB" src="https://img.shields.io/badge/T%C3%B6ne-Basic_Pitch_270_KB-29295E?style=flat-square">
-  <img alt="Demucs" src="https://img.shields.io/badge/Gitarre_trennen-Demucs_6_Spuren-3A2E7A?style=flat-square">
+  <img alt="Basic Pitch" src="https://img.shields.io/badge/T%C3%B6ne-Basic_Pitch-29295E?style=flat-square">
+  <img alt="Demucs" src="https://img.shields.io/badge/Gitarre_trennen-Demucs-3A2E7A?style=flat-square">
   <img alt="Apple Intelligence" src="https://img.shields.io/badge/Detektiv-Apple_Intelligence-4B2A99?style=flat-square">
   <img alt="Keine Konten" src="https://img.shields.io/badge/Konten-keine_n%C3%B6tig-555555?style=flat-square">
 </p>
@@ -18,81 +19,153 @@
 <p align="center">
   <img src="assets/banner.png" alt="HearMeJam-Wortmarke neben einem Griffbrett mit leuchtenden Tönen in einem Pentatonik-Kasten" width="100%">
 </p>
-<p align="center"><sub>Vier Bereiche, ein Mikrofon. Alles, was hört und erkennt, läuft auf deinem Mac.</sub></p>
+<p align="center"><sub>Songs erkennen, Videos heraushören, ein Mikrofon. Alles, was hört und erkennt, läuft auf deinem Mac.</sub></p>
 
-> [!IMPORTANT]
-> **Neu im Dezember 2026: 04 VIDEO.** Link einfügen, und die App hört heraus, was die Gitarre spielt: Akkorde,
-> Saite und Bund jedes Tons, Bends, Slides, Hammer-ons und Pull-offs. Sie zeigt alles synchron zum Video auf
-> einem Griffbrett, auf Wunsch mit 50 % oder 75 % Tempo. Bei einer Band trennt sie die Gitarre vorher von
-> Gesang, Bass und Schlagzeug.
+> [!WARNING]
+> **HearMeJam ist in einem frühen Stadium der Entwicklung.** Songerkennung und Videos funktionieren, aber
+> noch nicht perfekt: Songs werden manchmal nicht oder falsch erkannt, und die Tabs aus Videos sind eine gute
+> Annäherung, keine fehlerfreie Abschrift. Der Beatmaker ist erst eine Idee, an der gearbeitet wird. Rechne mit Ecken und Kanten. Rückmeldungen sind willkommen.
 
-Gesprochen und gesungen wird mit **Whisper**, Töne erkennt **Basic Pitch**, Instrumente trennt **Demucs**, und der
-Detektiv denkt mit **Apple Intelligence**. Alle diese Modelle laufen lokal. Ins Netz geht die App nur für die
-Songsuche bei Genius, für Songtexte aus freien Datenbanken und zum Laden von Videos.
+## Worum es geht
 
-Von [brayzm8](https://github.com/brayzm8).
+Du sitzt mit der Gitarre auf dem Sofa, spielst ein bisschen herum, und plötzlich ist da diese Melodie im Kopf.
+Wie heißt der Song nochmal? Wie ging der Text weiter? Wie wird das Solo gegriffen? Normalerweise heißt das:
+Gitarre weglegen, Handy oder Laptop holen, tippen, suchen, durch Videos und Tab-Seiten klicken. Bis du etwas
+gefunden hast, ist der Moment vorbei.
 
-## Die vier Bereiche
+**HearMeJam dreht das um: Du spielst und singst einfach weiter, und die App hört zu.** Ein Druck auf die
+Leertaste, dann sing, was du im Kopf hast, ruhig mit der Gitarre dazu. Die App erkennt den Song und zeigt dir den
+Text zum Mitsingen. So bleibst du im Spielen, statt im Internet zu suchen.
 
-| | |
+### So arbeitet die App
+
+- **Sie hört dich singen:** Eine Spracherkennung (Whisper von OpenAI, lokal auf deinem Mac) schreibt mit, was du
+  singst, auch wenn die Gitarre dabei laut ist. Die Stimm-Isolierung von macOS hebt deine Stimme hervor. Den Text
+  sieht man fast live, und er wird beim Weitersingen laufend verbessert.
+- **Sie findet den Song:** Aus dem, was du gesungen hast, sucht sie über Genius den passenden Titel. Im
+  DETECTIVE-Bereich denkt dabei eine KI mit: Sie überlegt, was du gemeint haben könntest, wenn ein Wort falsch
+  verstanden wurde, und prüft jeden Treffer gegen den echten Songtext.
+- **Sie hört Videos ab:** In VIDEO erkennt ein kleines neuronales Netz (Basic Pitch von Spotify) jeden Ton der
+  Gitarre. Musiktheorie (Tonart, Pentatonik, Handlagen) macht daraus eine Tab, die sich auch greifen lässt.
+
+Alles, was hört und erkennt, läuft auf deinem Mac. Ins Internet geht die App nur für die Songsuche, die Songtexte
+und zum Laden von Videos.
+
+**Was HearMeJam besonders macht:**
+
+- **Alles in einer App:** Song erkennen, mitsingen und Videos heraushören, ohne zwischen Programmen zu wechseln.
+- **Läuft auf deinem Mac:** Sprach- und Tonerkennung, Instrumenten-Trennung und der KI-Detektiv rechnen lokal. Deine Aufnahmen verlassen den Mac nicht.
+- **Kein Konto, kein Abo:** Nur für die Songsuche brauchst du einen kostenlosen Genius-Schlüssel.
+- **Gedacht für Musiker:** Die Tabs folgen Handlagen und Pentatonik-Kästen, so wie Gitarristen wirklich greifen, statt Töne irgendwo aufs Griffbrett zu setzen.
+- **Räumt hinter sich auf:** Aufnahmen und Videos sind nur vorübergehend da. Werkzeuge landen im Projektordner, `./uninstall.sh` entfernt den Rest.
+
+## Die Bereiche
+
+### 01 JAM: Sing es, und die App sagt dir, was es ist
+
+<img src="assets/jam.png" alt="Bereich JAM: großer Titel SING EINEN SONG, runder Aufnahmeknopf, Zeitleiste über 10 Sekunden" width="100%">
+
+Drück die Leertaste und sing 10 Sekunden, auch mit Gitarre dazu. Whisper schreibt fast live mit, was du singst,
+Genius sucht passende Songs, und danach siehst du den Songtext. Beim Weitersingen folgt die App dir Zeile für Zeile.
+
+**Lohnt sich, wenn** du einen Song im Kopf hast, aber nicht weißt, wie er heißt, oder den Text zum Mitsingen brauchst.
+
+**Noch nicht perfekt:** Bei undeutlichem Gesang oder lauter Gitarre verhört sich die Erkennung. Seltene Songs findet Genius nicht immer, und nicht zu jedem Song gibt es einen freien Songtext.
+
+### 02 DETECTIVE: Ein KI-Detektiv ermittelt für dich
+
+<img src="assets/detective.png" alt="Bereich DETECTIVE: Titel WER SINGT DA?, Aufnahmeknopf, Spalten GEHÖRT und ERMITTLUNGSPROTOKOLL" width="100%">
+
+Sing einfach los, der Detektiv arbeitet von selbst. Apple Intelligence überlegt, was du gemeint haben könntest,
+wenn Wörter falsch verstanden wurden, sucht in mehreren Runden und prüft jeden Verdächtigen gegen den echten
+Songtext. Gelöst ist der Fall erst, wenn der Text nachweislich passt. Im Ermittlungsprotokoll siehst du jeden Schritt.
+
+**Lohnt sich, wenn** JAM nichts findet, weil du nur Bruchstücke kennst oder dich verhört hast.
+
+**Noch nicht perfekt:** Braucht macOS 26 mit Apple Intelligence. Das lokale Modell ist manchmal unzuverlässig. Bisher gibt es einen Agenten; weitere sind geplant.
+
+### 04 VIDEO: Sieh, wie es gespielt wird
+
+<img src="assets/video.png" alt="Bereich VIDEO: Akkord Bm als Stufe iii in G-Dur, mitlaufende Tabulatur, Griffbrett mit Barré im 2. Bund und Pentatonik-Kasten" width="100%">
+
+YouTube-Link einfügen oder ein Video ins Fenster ziehen. Die App hört heraus, was die Gitarre spielt, und zeigt es
+synchron zum Video:
+
+- **Akkord** groß, mit seiner Stufe in der Tonart und dem nächsten Akkord
+- **Tabulatur**, die unter dem Abspielkopf durchläuft
+- **Griffbrett** mit Griff, klingenden Tönen und dem Pentatonik-Kasten, in dem gerade gespielt wird
+- **Spieltechniken:** Bend, Slide, Hammer-on und Pull-off, dazu ob geschlagen oder gezupft wird
+- **Langsamer abspielen** mit 50 % oder 75 %, ohne dass es tiefer klingt
+
+Spielt im Video eine ganze Band, trennt die App die Gitarre vorher von Gesang, Bass und Schlagzeug.
+
+<img src="assets/video-techniken.png" alt="VIDEO mit einem Bend: Pfeil mit VOLL über dem 3. Bund der B-Saite, in der Tab 3b5r, Etikett BEND VOLL + ZURÜCK" width="100%">
+<sub>Ein gezogener und wieder gelöster Bend (<code>3b5r</code>), danach Slide <code>/9</code>, Hammer-on <code>h7</code>, Pull-off <code>p0</code>. Die Bilder hier zeigen eine synthetische Testgitarre.</sub>
+
+**Lohnt sich, wenn** du ein Stück aus einem Video nachspielen willst und keine Tab dazu findest.
+
+**Noch nicht perfekt:** Derselbe Ton liegt auf der Gitarre oft an mehreren Stellen. Aus dem Ton allein kann die App nicht immer erkennen, auf welcher Saite gespielt wird; sie wählt die musikalisch sinnvollste Lage, die aber manchmal falsch ist. Ab- und Aufschlag erkennt sie nicht. Am besten klappt es, wenn vor allem die Gitarre zu hören ist. Die Bund-Erkennung aus dem Bild ist noch in Arbeit.
+
+### In Arbeit: der Beatmaker
+
+Die Idee: Du spielst ein paar Takte Gitarre, und die App hört dein Tempo und deinen Rhythmus heraus, wie
+„Detect Tempo“ in FL Studio. Dann denkt sie sich einen passenden Beat aus und setzt bei der nächsten „1“ mit dem
+Schlagzeug ein. So hast du zum Üben sofort eine Band, ohne Metronom und ohne Drum-Spur aus dem Internet.
+
+Der Bereich BAND ist schon in der App zu sehen, funktioniert aber noch nicht zuverlässig und wird gerade
+weiterentwickelt.
+
+## Was die App heute schon schafft
+
+Ein paar Zahlen aus unseren Tests, damit du einschätzen kannst, wo die App steht:
+
+| Was | Ergebnis |
 |---|---|
-| <img src="assets/jam.png" alt="Bereich JAM: großer Titel SING EINEN SONG, runder Aufnahmeknopf, Zeitleiste über 10 Sekunden"> | <img src="assets/detective.png" alt="Bereich DETECTIVE: Titel WER SINGT DA?, Aufnahmeknopf, Spalten GEHÖRT und ERMITTLUNGSPROTOKOLL"> |
-| **01 JAM:** 10 Sekunden singen, Whisper schreibt mit, Genius findet den Song, danach Songtext zum Mitsingen. | **02 DETECTIVE:** Ein Agent mit Apple Intelligence deutet Hörfehler, sucht weiter und löst den Fall erst, wenn der Songtext nachweislich passt. |
-| <img src="assets/band.png" alt="Bereich BAND beim Spielen: 108 BPM, SYNC, Mitzählen 1 2 3 4, Takt-Lauf mit Anschlägen, 16-Schritte-Muster für Gitarre, Hi-Hat, Snare und Bass"> | <img src="assets/video.png" alt="Bereich VIDEO: Akkord Bm als Stufe iii in G-Dur, mitlaufende Tabulatur, Griffbrett mit Barré im 2. Bund und Pentatonik-Kasten"> |
-| **03 BAND:** Gitarre spielen, nach 10 Sekunden steht das Tempo und ein passendes Schlagzeug setzt bei der „1“ ein. | **04 VIDEO:** Was im Video gespielt wird, als Tab und auf dem Griffbrett, mit Tonart, Stufe und Lage. |
+| Töne eines 3,4-Minuten-Songs erkennen | unter 1 Sekunde |
+| Gitarre aus einem 5-Minuten-Video herausrechnen | etwa 23 Sekunden |
+| Akkorde und Spieltechniken bei einer sauberen Testgitarre | in jedem Testlauf richtig |
+| Griffe, die keine Hand greifen kann, in einer echten Gitarren-Lektion | 1 % (anfangs 7 %) |
 
-<p align="center">
-  <img src="assets/video-techniken.png" alt="VIDEO mit einem Bend: Pfeil mit VOLL über dem 3. Bund der B-Saite, in der Tab 3b5r, Etikett BEND VOLL + ZURÜCK" width="80%">
-</p>
-<p align="center"><sub>Spieltechniken: ein gezogener und wieder gelöster Bend (<code>3b5r</code>), danach Slide <code>/9</code>, Hammer-on <code>h7</code>, Pull-off <code>p0</code>. Aufgenommen mit synthetischer Testgitarre.</sub></p>
+Bei echten Aufnahmen, besonders live und mit Band, sind die Ergebnisse spürbar ungenauer als bei der Testgitarre.
 
-## Messwerte
+## Schnellstart
 
-Alle Zahlen stammen aus Tests auf dem Entwickler-Mac: mit synthetischer Gitarre (Karplus-Strong-Saiten mit
-bekannten Akkorden, Techniken und Tempo) und mit zwei echten Aufnahmen, einer Gitarren-Lektion und einem Live-Mitschnitt
-mit ganzer Band.
+> [!TIP]
+> Voraussetzung ist ein Mac mit **Xcode** aus dem App Store. Alles, was die Skripte laden, landet im Projektordner
+> unter `Tools/`. Nichts wird global installiert.
 
-### VIDEO: wie schnell
+```sh
+./setup-signing.sh      # einmalig: lokales Signatur-Zertifikat (Mikrofon-Freigabe bleibt über Builds erhalten)
+./setup-youtube.sh      # einmalig: yt-dlp für YouTube-Links in Tools/yt-dlp
+./setup-guitar.sh       # einmalig: Demucs trennt die Gitarre von der Band, in Tools/demucs (gut 1 GB)
+./build.sh install      # bauen und nach /Applications kopieren
+open /Applications/HearMeJam.app
+```
 
-| Schritt | Aufnahme | Dauer |
-|---|---|---:|
-| Töne erkennen (Basic Pitch, Core ML) | 3,4-Minuten-Song | **0,85 s** |
-| Akkorde, Griffe, Techniken | 3,4-Minuten-Song | **unter 0,1 s** |
-| Gitarre von der Band trennen (Demucs) | 5-Minuten-Video | **23 s** |
-| Gitarre von der Band trennen (Demucs) | 11-Minuten-Live-Video | **46 s** |
+- `./build.sh` ohne `install` baut nur nach `build/HearMeJam.app`.
+- **Songsuche:** Beim ersten Mal fragt die App nach einem kostenlosen Genius-API-Token
+  ([genius.com/api-clients](https://genius.com/api-clients)). Er liegt danach im Schlüsselbund.
+- **Deinstallieren:** `./uninstall.sh` entfernt alles, was die App außerhalb dieses Ordners angelegt hat (App,
+  Whisper-Modell und andere Daten, Einstellungen, Cache, Genius-Token, Zertifikat, Mikrofon-Freigabe). Danach den
+  Ordner in den Papierkorb, dann bleibt nichts zurück.
 
-### VIDEO: wie spielbar
+<details>
+<summary><b>Hinweise zur Bedienung</b></summary>
 
-Die erste Version suchte für jeden Ton einzeln eine Stelle auf dem Griffbrett. Heute sucht sie die Folge von
-**Handlagen**, in der alles greifbar ist, und bevorzugt die Kästen der Pentatonik.
+- **Bereiche wechseln:** oben in der Kopfzeile oder mit ⌘1 … ⌘4.
+- **Mikrofon verweigert?** Systemeinstellungen → Datenschutz & Sicherheit → Mikrofon → HearMeJam
+  aktivieren. Zum Zurücksetzen: `tccutil reset Microphone de.patrick.HearMeJam`.
+- **Neuer Mac:** Beim ersten Start fragt die App nach dem Mikrofonmodus, dort „Stimmisolierung“ wählen.
+- **VIDEO mit YouTube:** einmal `./setup-youtube.sh` und dann `./build.sh install`. Klappt YouTube irgendwann
+  nicht mehr (YouTube ändert öfter etwas), beide Befehle noch einmal ausführen. Videodateien gehen auch ohne
+  yt-dlp: einfach ins Fenster ziehen. Leertaste spielt ab, ← → springt 5 Sekunden, in der Tab-Leiste spult Ziehen
+  mit der Maus.
 
-| Gitarren-Lektion, 5 Minuten | vorher | jetzt |
-|---|---:|---:|
-| Griffe, die keine Hand greifen kann (Spanne über 4 Bünde) | 7 % | **1 %** |
-| Zwei Töne gleichzeitig auf derselben Saite | 96 | **2** |
-| Sprünge über 5 Bünde in unter 0,4 s | 10 % | **4 %** |
-| Töne ohne Anschlag und ohne Technik (meist Fehlerkennungen) | 16 % | **8 %** |
-
-| Live-Mitschnitt mit Band, 11 Minuten | ohne Trennung | mit Demucs |
-|---|---:|---:|
-| Töne unter A2 (fast immer der Bass) | 186 | **9** |
-| Zeit mit erkanntem Akkord | 72 % | **82 %** |
-
-### Synthetische Testgitarre
-
-| Prüfung | Ergebnis |
-|---|---|
-| G, D, Em, C, F (Barré), Bm (Barré) | alle erkannt, Wechsel auf ±10 ms genau |
-| Bend (voll und zurück), Slide, Hammer-on, Pull-off | in jedem Lauf richtig |
-| Geschlagen oder gezupft | in jedem Lauf richtig |
-| Tempo (BAND-Erkennung) | 100,0 BPM bei 100 BPM |
-
-> [!NOTE]
-> **Wo die App an Grenzen stößt:** Derselbe Ton liegt auf der Gitarre oft an zwei, drei Stellen. Aus dem Ton allein
-> lässt sich nicht sicher sagen, welche gespielt wird. Die App wählt die musikalisch sinnvollste Lage, sie kann aber eine
-> Saite danebenliegen. Ab- und Aufschlag erkennt sie nicht. Am besten klappt es, wenn vor allem die Gitarre zu hören ist.
+</details>
 
 ## So funktioniert's
+
+Für alle, die wissen wollen, was hinter den Kulissen passiert.
 
 ```mermaid
 flowchart LR
@@ -108,6 +181,9 @@ flowchart LR
     I --> J[Griffbrett und Tab<br>synchron zum Video]
 ```
 
+<details>
+<summary><b>Alle Schritte im Detail</b></summary>
+
 1. **Mikrofon:** Ein gemeinsames Mikrofon (`Microphone`) läuft, solange die App offen ist, und verteilt
    den Ton an Aufnahme und Spracherkennung. Mit **Stimm-Isolierung** wird die Stimme hervorgehoben.
    Wie stark, bestimmt der Mikrofonmodus von macOS: „Stimmisolierung“ dämpft Instrumente am stärksten.
@@ -121,7 +197,7 @@ flowchart LR
 5. **Agenten-Team:** Über das Regler-Icon oben rechts im DETECTIVE-Bereich wird jeder Agent mit einem Klick
    ein- oder ausgeschaltet (bleibt gespeichert). Ein neuer Agent bekommt einen Eintrag in `Team/Agent.swift`
    und einen eigenen Ordner neben `TextAgent/`.
-6. **Band:** Wie „Detect Tempo“ in FL Studio: Ab dem ersten Anschlag (das ist die „1“) nimmt die
+6. **Band (in Arbeit):** Wie „Detect Tempo“ in FL Studio: Ab dem ersten Anschlag (das ist die „1“) nimmt die
    Band 10 Sekunden auf und wertet sie am Stück aus. Anschläge erkennt sie am spektralen Fluss
    (viele Tonhöhen werden auf einmal lauter), das klappt auch bei durchklingenden Akkorden. Das Tempo
    ist der Schlag-Abstand, bei dem sich die Aufnahme am besten mit sich selbst deckt, über einen
@@ -149,56 +225,6 @@ flowchart LR
     Angezeigt werden Tonart, Lage, der Kasten auf dem Griffbrett und die Stufe jedes Akkords (z. B. vi = sechste
     Stufe, klein = Moll). Beim Abspielen lesen Griffbrett und Tab-Leiste laufend die Zeit des Videos ab; auf 50 %
     oder 75 % gestellt, wird es langsamer, ohne tiefer zu klingen.
-
-## Was unterwegs schiefging
-
-| Problem | Was es gelöst hat |
-|---|---|
-| Die BAND sollte dem Tempo live folgen, mit Echo-Unterdrückung für die Lautsprecher. In der Praxis lief das auseinander. | Wie FL Studio: erst 10 Sekunden aufnehmen, dann am Stück auswerten. Danach hört das Mikrofon nicht mehr hin. |
-| `engine.mainMixerNode` anzufassen bricht den Start der Sprachverarbeitung ab (Fehler −10875). | Nie anfassen; ein einziges Mikrofon für die ganze App. |
-| Basic Pitch meldet bei völliger Stille *alle* Tonhöhen auf einmal. | Alles unter −60 dB gilt als still. |
-| Anschläge an der Lautstärke zu erkennen klappte bei echter Gitarre nicht, weil andere Saiten laut weiterklingen. | Gemessen wird das helle Knacken von Plektrum oder Fingernagel zwischen 3 und 9 kHz. |
-| Mit leeren Saiten im Pentatonik-Kasten gewann immer die erste Lage. | Gezählt werden nur die Töne unter den vier Fingern. |
-| Der Akkordgriff stand im 1. Bund, während die Töne im 13. gespielt wurden. | Der Griff wird dort gewählt, wo die Hand gerade ist. |
-| Ab- oder Aufschlag am Verlauf der Klangfarbe zu erkennen trennte nicht sauber. | Wieder entfernt: lieber keine Pfeile als falsche. |
-| Demucs ließ sich unter Python 3.15 nicht installieren. | Nur die Teile installieren, die zum Trennen nötig sind (`--no-deps`). |
-| AZLyrics als Songtext-Quelle verstößt gegen deren Nutzungsbedingungen. | Vor der Veröffentlichung entfernt; nur noch LRCLIB und lyrics.ovh. |
-
-## Schnellstart
-
-> [!TIP]
-> Voraussetzung ist **Xcode** aus dem App Store. Alles, was die Skripte laden, landet im Projektordner unter
-> `Tools/`. Nichts wird global installiert, und `./uninstall.sh` räumt den Rest wieder ab.
-
-```sh
-./setup-signing.sh      # einmalig: lokales Signatur-Zertifikat (Mikrofon-Freigabe bleibt über Builds erhalten)
-./setup-youtube.sh      # einmalig: yt-dlp für YouTube-Links in Tools/yt-dlp
-./setup-guitar.sh       # einmalig: Demucs trennt die Gitarre von der Band, in Tools/demucs (gut 1 GB)
-./build.sh install      # bauen und nach /Applications kopieren
-open /Applications/HearMeJam.app
-```
-
-- `./build.sh` ohne `install` baut nur nach `build/HearMeJam.app`.
-- **Songsuche:** Beim ersten Mal fragt die App nach einem kostenlosen Genius-API-Token
-  ([genius.com/api-clients](https://genius.com/api-clients)). Er liegt danach im Schlüsselbund.
-- **Deinstallieren:** `./uninstall.sh` entfernt alles, was die App außerhalb dieses Ordners angelegt hat (App,
-  Whisper-Modell und andere Daten, Einstellungen, Cache, Genius-Token, Zertifikat, Mikrofon-Freigabe). Danach den
-  Ordner in den Papierkorb, dann bleibt nichts zurück.
-
-<details>
-<summary><b>Hinweise zur Bedienung</b></summary>
-
-- **Bereiche wechseln:** oben in der Kopfzeile oder mit ⌘1 … ⌘4.
-- **Mikrofon verweigert?** Systemeinstellungen → Datenschutz & Sicherheit → Mikrofon → HearMeJam
-  aktivieren. Zum Zurücksetzen: `tccutil reset Microphone de.patrick.HearMeJam`.
-- **Neuer Mac:** Beim ersten Start fragt die App nach dem Mikrofonmodus, dort „Stimmisolierung“ wählen.
-- **BAND:** Einfach losspielen, der erste Anschlag ist die „1“. Nach 10 Sekunden setzt das Schlagzeug ein
-  und hält das Tempo; Lautsprecher oder Kopfhörer ist egal. Für ein neues Tempo stoppen und neu starten.
-  Zählt die Band doppelt oder halb so schnell: **½ / ×2**.
-- **VIDEO mit YouTube:** einmal `./setup-youtube.sh` und dann `./build.sh install`. yt-dlp liegt danach
-  nur in `Tools/yt-dlp` und in der App. Klappt YouTube irgendwann nicht mehr (YouTube ändert öfter
-  etwas), beide Befehle noch einmal ausführen. Videodateien gehen auch ohne yt-dlp: einfach ins
-  Fenster ziehen. Leertaste spielt ab, ← → springt 5 Sekunden, in der Tab-Leiste spult Ziehen mit der Maus.
 
 </details>
 
@@ -293,12 +319,15 @@ Alles liegt unter `~/Library/Application Support/HearMeJam/`:
 - `Whisper/`: das Whisper-Modell (ca. 1,5 GB, einmaliger Download; die erste Erkennung dauert etwa 20 s)
 - `Video/`: das zuletzt geladene Video und die Gitarrenspur, werden beim Start und Beenden der App gelöscht
 
-## Roadmap
+## Wie es weitergeht
+
+Das sind die nächsten Schritte, um aus dem frühen Stadium herauszukommen:
 
 - **Bund aus dem Bild:** Wo die Gitarre im Video gut zu sehen ist, liest die App die Lage der Greifhand ab
   (Hände, Halswinkel und Griffbrett findet sie schon; Bundstäbchen und Einlagen noch nicht zuverlässig).
 - **Korrigieren per Klick:** eine Note anklicken, die richtige Stelle wählen, und die App legt die ganze Phrase
   in diese Lage um.
+- **Beatmaker (BAND):** Tempo und Rhythmus zuverlässig erkennen, damit das Schlagzeug sicher mitspielt.
 - **Zweiter Detektiv-Agent** und ein Koordinator, der die Verdächtigen mehrerer Agenten zusammenführt.
 
 ## Rechtliches und fremde Bausteine
