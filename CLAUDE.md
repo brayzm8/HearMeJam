@@ -118,6 +118,11 @@ Sources are organised as one folder per tab (`Jam/`, `Detective/`) plus `App/` a
 - `VideoStudio` is owned by `ContentView` so switching tabs keeps the video. The display reads `AVPlayer.currentTime()`; `pausedTime` keeps it in sync while paused or scrubbing. Speeds 50/75/100 % with `.spectral` pitch algorithm.
 - Verify analysis with synthetic guitar in a scratch package: variable-length Karplus–Strong (`pitch(t)`) for bends, slides, hammer-ons (no new excitation); check chords, boundaries, techniques, style over several runs (the noise excitation is random).
 
+### README
+
+- `README.md` is styled for GitHub (centered title, shields badges, banner, `[!NOTE]` alerts, measured tables, mermaid diagram, "Was unterwegs schiefging", collapsible tree). Keep its numbers honest: only values that were actually measured.
+- `assets/*.png` are rendered from the real views with `ImageRenderer` in a scratch package (TextField, keyboard shortcuts and `onDrop` must be stripped there, or the renderer draws a yellow "not supported" placeholder). The VIDEO shots use the synthetic test guitar, never real songs or video frames: tabs and stills of other people's songs don't belong in the public repo.
+
 ## UI conventions
 
 - Every size, padding, and font is multiplied by the global `ui` (1.3) from `Shared/Components.swift`.
